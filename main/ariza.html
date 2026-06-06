@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Kursga Ro'yxatdan O'tish</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light py-5">
+<div class="container" style="max-width: 600px;">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="card-title mb-0 text-center">Kursga ro'yxatdan o'tish formasi</h3>
+        </div>
+        <div class="card-body">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    <strong>Iltimos, xatoliklarni to'g'rilang:</strong>
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+
+
+                <div class="mb-3">
+                    {{ form.toliq_ism.label_tag }}
+                    {{ form.toliq_ism }}
+                    <small class="text-danger">{{ form.toliq_ism.errors }}</small>
+                </div>
+
+
+                <div class="mb-3">
+                    {{ form.telefon.label_tag }}
+                    {{ form.telefon }}
+                    {% if form.telefon.help_text %}
+                        <div class="form-text text-muted">{{ form.telefon.help_text }}</div>
+                    {% endif %}
+                    <div class="text-danger small">{{ form.telefon.errors }}</div>
+                </div>
+
+                <div class="mb-3">
+                    {{ form.yosh.label_tag }}
+                    {{ form.yosh }}
+                    <div class="text-danger small">{{ form.yosh.errors }}</div>
+                </div>
+
+                <div class="mb-3">
+                    {{ form.yonalish.label_tag }}
+                    {{ form.yonalish }}
+                    <div class="text-danger small">{{ form.yonalish.errors }}</div>
+                </div>
+
+                <div class="mb-3 form-check">
+                    {{ form.tajriba_bor }}
+                    {{ form.tajriba_bor.label_tag }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.qoshimcha.label_tag }}
+                    {{ form.qoshimcha }}
+                    <div class="text-danger small">{{ form.qoshimcha.errors }}</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Yuborish</button>
+            </form>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>
